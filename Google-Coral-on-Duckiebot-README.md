@@ -62,6 +62,12 @@ Image stream with bounding boxes, scores, and labels is then published to topic:
 ```
 ## Instructions to run emergency stop demo
 
+### Expected output
+
+![Screenshot](https://github.com/duckietown-ethz/proj-lfivop-ml/wiki/images/emergencystop.gif)
+
+Your Duckiebot will move in a straight line. It will stop when it detects Duckies or Duckiebots close upfront with confidence level set in the environmental variables.
+
 ### Pre-flight checklist:
 :ballot_box_with_check: Laptop configured, according to [Duckiebot operation manual (daffy version), Unit C-1 - Laptop Setup](https://docs.duckietown.org/daffy/opmanual_duckiebot/out/laptop_setup.html)
 
@@ -84,10 +90,11 @@ Image stream with bounding boxes, scores, and labels is then published to topic:
 ```bash
 docker -H [ROBOT_NAME].local run -it --rm --net=host -v /dev/bus/usb:/dev/bus/usb -v /data:/data -e model_name=MODEL_NAME --privileged duckietown/proj-lfivop-ml:master-arm32v7 bash -c packages/launch_emergencystop_demo/emergencystop_demo.sh
 ```
-Your Duckiebot will move in a straight line. It will stop when it detects Duckies or Duckiebots close upfront with confidence level setted in the environmental variables.
 
 In order to improve robustness and stability of the emergency stop against single false negatives and false positives, 
 a vote count was implemented. Thus, a specific vote threshold is required to activate or deactivate the emergency stop.
+
+Note: In the .gif above, vote count had not been implemented. Hence, you can observe that the Duckiebot moved forward when there was a frame of it not detecting Duckie.
 
 Additionally to the environmental variables in the standard inference, the following environmental variables can bet set
 for the emergency stop demo:
